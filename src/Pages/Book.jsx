@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom"
 import { Search } from "lucide-react"
-import {array} from "./array"
+import { ListBook } from "../ListBooks"
 import { useState } from "react"
 
 function Book() {
@@ -59,7 +59,7 @@ function Book() {
                     <h1 className="ml-10 pl-4 pt-6 font-medium">8 books</h1>
                     <div className="mt-8 flex flex-col gap-7 bg-[#F7F2E9]">
                         <div className="flex justify-center gap-2.5">
-                            {array.slice(0,4).map((items)=>(
+                            {ListBook.slice(0,4).map((items)=>(
                                 <div className="w-57 h-58 ">
                                     <div className="w-full h-40 bg-[#E9DDC9] flex justify-center items-center">
                                         <img src={items.Image} alt="nnnnnn" />
@@ -72,7 +72,7 @@ function Book() {
                         </div>
 
                          <div className="flex justify-center gap-2.5">
-                            {array.slice(4,8).map((items)=>(
+                            {ListBook.slice(4,8).map((items)=>(
                                 <div className="w-57 h-58 ">
                                     <div className="w-full h-40 bg-[#E9DDC9] flex justify-center items-center">
                                         <img src={items.Image} alt="nnnnnn" />

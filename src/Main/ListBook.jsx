@@ -56,4 +56,3 @@ export const ListBook=[
         price:"$23.00"
     }
 ]
-console.log(ListBook)

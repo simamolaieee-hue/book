@@ -1,10 +1,10 @@
-import { NavLink, Outlet } from "react-router-dom"
+import { Link, NavLink, Outlet } from "react-router-dom"
 import { Search } from "lucide-react"
 import { ListBook } from "../ListBooks"
 import { useState } from "react"
 
 function Book() {
-    const [search,setSearch]=useState("")
+    const [search, setSearch] = useState("")
     return (
         <>
             <div className="w-full bg-[#F7F2E9] border-t-[1.5px] border-[#c7b7a3]">
@@ -45,8 +45,8 @@ function Book() {
                         </NavLink>
 
                         <div className="flex relative items-center ">
-                            <input value={search} onChange={(e)=>setSearch(e.target.value)}
-                            type="text" placeholder="Search by title or author"
+                            <input value={search} onChange={(e) => setSearch(e.target.value)}
+                                type="text" placeholder="Search by title or author"
                                 className="w-70 h-11 ml-3 pl-9 border-[1.5px] border-[#c7b7a3] flex justify-between gap-2 placeholder:text-[13px] placeholder:font-medium " />
                             <Search size={17} className="absolute left-6"></Search>
                         </div>
@@ -59,32 +59,41 @@ function Book() {
                     <h1 className="ml-10 pl-4 pt-6 font-medium">8 books</h1>
                     <div className="mt-8 flex flex-col gap-7 bg-[#F7F2E9]">
                         <div className="flex justify-center gap-2.5">
-                            {ListBook.slice(0,4).map((items)=>(
+                            {ListBook.slice(0, 4).map((item) => (
+                                <Link to={`/book/${item.id}`}key={item.id}>
                                 <div className="w-57 h-58 ">
                                     <div className="w-full h-40 bg-[#E9DDC9] flex justify-center items-center">
-                                        <img src={items.Image} alt="nnnnnn" />
+                                        <img src={item.Image} alt="nnnnnn"
+                                        className="w-25"
+                                        />
                                     </div>
-                                    <div>{items.name}</div>
-                                    <div>{items.title}</div>
-                                    <div>{items.price}</div>
+                                    <div className="font-['Bodoni_Moda']">{item.name}</div>
+                                    <div className="text-[10px] text-[#493326] font-normal">{item.title}</div>
+                                    <div className="text-[10px] font-medium">{item.price}</div>
                                 </div>
+                                </Link>
                             ))}
                         </div>
 
-                         <div className="flex justify-center gap-2.5">
-                            {ListBook.slice(4,8).map((items)=>(
+                        <div className="flex justify-center gap-2.5">
+                            {ListBook.slice(4, 8).map((item) => (
+                                <Link to={`/book/${item.id}`}key={item.id}>
                                 <div className="w-57 h-58 ">
                                     <div className="w-full h-40 bg-[#E9DDC9] flex justify-center items-center">
-                                        <img src={items.Image} alt="nnnnnn" />
+                                        <img src={item.Image} alt="nnnnnn"
+                                        className="w-25"
+                                        />
                                     </div>
-                                    <div>{items.name}</div>
-                                    <div>{items.title}</div>
-                                    <div>{items.price}</div>
+                                    <div className="font-['Bodoni_Moda']">{item.name}</div>
+                                    <div className="text-[10px] text-[#493326] font-normal">{item.title}</div>
+                                    <div className="text-[10px] font-medium">{item.price}</div>
                                 </div>
+                                </Link>
                             ))}
                         </div>
                     </div>
                 </div>
+                 <div className="w-full h-10  bg-[#F7F2E9]"></div>
             </div>
         </>
     )

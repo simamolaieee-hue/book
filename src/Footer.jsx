@@ -3,7 +3,6 @@ import { Link } from "react-router-dom"
 function Footer(){
     return(
         <>
-         <div className="w-full h-10  bg-[#F7F2E9]"></div>
 
         <div className="bg-black w-full h-30 text-[#E9DDC9]">
             <div className="flex justify-between items-center pt-5">

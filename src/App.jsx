@@ -6,6 +6,8 @@ import Classics from "./Pages/BookComponent/Classics"
 import Poetry from "./Pages/BookComponent/Poetry"
 import Essays from "./Pages/BookComponent/Essays"
 import Footer from "./Footer"
+import BookDetail from "./Pages/BookDetail"
+import Contact from "./Pages/Contact"
 function App(){
   return(
     <>
@@ -19,6 +21,8 @@ function App(){
       <Route path="poetry" element={<Poetry/>}/>
       <Route path="essays" element={<Essays/>}/>
       </Route>
+       <Route path="/book/:id" element={<BookDetail/>}/>
+       <Route path="/contact" element={<Contact/>}/>
     </Routes>
      <Footer/>
     </BrowserRouter>

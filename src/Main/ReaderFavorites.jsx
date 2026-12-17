@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import { ListBook } from "./ListBook"
 import { ArrowRight } from "lucide-react"
 function ReaderFavorites(){
@@ -37,10 +38,12 @@ function ReaderFavorites(){
                 <h1 className=" font-['Bodoni_Moda'] text-5xl">Featured Books</h1>
                 <h1 className="text-[14px] text-[#493326] font-normal">Two stories to make time for, chosen by the people </h1>
                 <h1  className="text-[14px] text-[#493326] font-normal">who read every page.</h1>
-                <button className="w-45 h-10 bg-black flex justify-center items-center gap-2">
-                    <h1 className="text-white text-[12px]">Explore the collection</h1>
+                <Link to={"/book"}>
+                <button className="w-45 h-10 bg-black flex justify-center items-center gap-2 text-white text-[12px]">
+                    Explore the collection
                     <ArrowRight size={15} className="text-white"></ArrowRight>
                     </button>
+                    </Link>
             </div>
             </div>
 

@@ -5,6 +5,9 @@ import { useState } from "react"
 
 function Book() {
     const [search, setSearch] = useState("")
+    const filteredBooks = ListBook.filter((item) =>
+  item.name.toLowerCase().includes(search.toLowerCase())
+)
     return (
         <>
             <div className="w-full bg-[#F7F2E9] border-t-[1.5px] border-[#c7b7a3]">
@@ -59,7 +62,7 @@ function Book() {
                     <h1 className="ml-10 pl-4 pt-6 font-medium">8 books</h1>
                     <div className="mt-8 flex flex-col gap-7 bg-[#F7F2E9]">
                         <div className="flex justify-center gap-2.5">
-                            {ListBook.slice(0, 4).map((item) => (
+                            {filteredBooks.slice(0, 4).map((item) => (
                                 <Link to={`/book/${item.id}`}key={item.id}>
                                 <div className="w-57 h-58 ">
                                     <div className="w-full h-40 bg-[#E9DDC9] flex justify-center items-center">
@@ -76,7 +79,7 @@ function Book() {
                         </div>
 
                         <div className="flex justify-center gap-2.5">
-                            {ListBook.slice(4, 8).map((item) => (
+                            {filteredBooks.slice(4, 8).map((item) => (
                                 <Link to={`/book/${item.id}`}key={item.id}>
                                 <div className="w-57 h-58 ">
                                     <div className="w-full h-40 bg-[#E9DDC9] flex justify-center items-center">

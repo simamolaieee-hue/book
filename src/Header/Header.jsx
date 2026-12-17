@@ -20,7 +20,7 @@ function Header(){
                 <h1>Home</h1>
                 </NavLink>
 
-                <NavLink to="/books"
+                <NavLink to="/book"
                     className={({isActive})=>
                     isActive ? "underline":
                     "no-underline"

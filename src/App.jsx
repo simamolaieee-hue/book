@@ -11,9 +11,7 @@ function App() {
   <Header/>
   <Routes>
     <Route path="/" element={<Component/>}/>
-    <Route path="/books" element={<Books/>} />
     <Route path="/aboutus" element={<About/>} />
-    <Route path="/contact" element={<Contact/>} />
   </Routes>
   </BrowserRouter>
   </>
